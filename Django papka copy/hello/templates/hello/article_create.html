@@ -1,0 +1,15 @@
+{% extends 'hello/base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Создание новой статьи</h2>
+    
+    <!-- Вот тут мы добавили enctype, чтобы картинки улетали на сервер -->
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Опубликовать</button>
+        <a href="{% url 'blog_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}

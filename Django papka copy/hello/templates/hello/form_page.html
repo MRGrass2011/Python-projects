@@ -1,0 +1,24 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Форма разработчика{% endblock %}
+
+{% block content %}
+    <h2>Заполни анкету</h2>
+
+    <!-- Задание 2: Отображение данных после успешной отправки -->
+    {% if data %}
+        <div style="background: #e2f0cb; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+            <h3>Данные успешно обработаны!</h3>
+            <p><strong>Имя:</strong> {{ data.name }}</p>
+            <p><strong>Возраст:</strong> {{ data.age }}</p>
+            <p><strong>Языки:</strong> {{ data.languages|join:", " }}</p>
+        </div>
+    {% endif %}
+
+    <!-- Задание 3: Форма со встроенной валидацией (ошибки выводятся автоматически) -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="padding: 10px 20px; cursor: pointer;">Отправить</button>
+    </form>
+{% endblock %}

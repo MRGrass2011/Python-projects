@@ -1,0 +1,15 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+    <h2>Регистрация нового пользователя</h2>
+
+    <!-- enctype="multipart/form-data" нужно для загрузки файлов -->
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="padding: 10px 20px; cursor: pointer;">Отправить форму</button>
+    </form>
+{% endblock %}
+

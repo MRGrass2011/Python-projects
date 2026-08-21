@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Мой сайт{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <header>
+        <img src="{% static 'images/Frutiger.png' %}" alt="Логотип" width="100">
+        <h1>{% block header %}Заголовок сайта{% endblock %}</h1>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <p>Все права защищены &copy; 2024</p>
+    </footer>
+</body>
+</html>

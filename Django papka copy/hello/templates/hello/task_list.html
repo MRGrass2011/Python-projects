@@ -1,0 +1,15 @@
+{% extends 'hello/base.html' %}
+{% load static %}
+{% block title %}Список задач{% endblock %}
+{% block header %}Список задач{% endblock %}
+
+{% block content %}
+<p>Сегодняшняя дата: {% now "Y-m-d H:i" %}</p>
+<ul>
+{% for task in tasks %}
+    <li>{{ task|capfirst }}</li>
+{% empty %}
+    <li>Задач пока нет.</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'hello/base.html' %}
+
+{% block title %}Валидация{% endblock %}
+
+{% block content %}
+    <h2>Форма валидации</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+    </form>
+{% endblock %}
